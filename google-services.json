@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1046680419471",
+    "project_id": "lokasyon-68caf",
+    "storage_bucket": "lokasyon-68caf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1046680419471:android:43928246f17e2f8a6d84fa",
+        "android_client_info": {
+          "package_name": "com.lokasyon.app.lokasyon"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDU2rjZNQg0zy3CGwmXRBM6iijGdaiC9Bo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper to check authentication
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Profile avatars: read public, write authenticated, max 20MB
+    match /avatars/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated()
+                    && request.resource.size < 20 * 1024 * 1024;
+    }
+
+    // Memories attachments: read public, write authenticated, max 25MB
+    match /memories/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated()
+                    && request.resource.size < 25 * 1024 * 1024;
+    }
+
+    // Post attachments: read public, write authenticated, max 25MB
+    match /posts/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated()
+                    && request.resource.size < 25 * 1024 * 1024;
+    }
+
+    // Stories attachments: read public, write authenticated, max 25MB
+    match /stories/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated()
+                    && request.resource.size < 25 * 1024 * 1024;
+    }
+
+    // User uploads folder fallback: read public, write authenticated
+    match /users/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated()
+                    && request.resource.size < 25 * 1024 * 1024;
+    }
+  }
+}
